@@ -33,11 +33,11 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.random.Random
 
-val cBg = Color(0xFF1B1D1F)
-val cCard = Color(0xFF2B2D30)
-val cAccent = Color(0xFF3B6CFF)
+val cBg = Color(0xFF111215)
+val cCard = Color(0xFF1F2125)
+val cAccent = Color(0xFF335FFF)
 val cGreen = Color(0xFF00B06F)
-val cMuted = Color(0xFF9AA0A6)
+val cMuted = Color(0xFFBDBEBE)
 
 fun fmt(n: Long): String = when {
     n >= 1_000_000_000 -> "%.1fB".format(n / 1e9)
@@ -141,9 +141,9 @@ fun HomeScreen(st: AppState, open: (Game) -> Unit) {
 
 // ---------------- SEARCH ----------------
 @Composable
-fun SearchScreen(openGame: (Game) -> Unit, openUser: (User) -> Unit) {
+fun SearchScreen(openGame: (Game) -> Unit, openUser: (User) -> Unit, startPlayers: Boolean = false) {
     var q by remember { mutableStateOf("") }
-    var mode by remember { mutableIntStateOf(0) }
+    var mode by remember { mutableIntStateOf(if (startPlayers) 1 else 0) }
     var games by remember { mutableStateOf<List<Game>>(emptyList()) }
     var users by remember { mutableStateOf<List<User>>(emptyList()) }
     var busy by remember { mutableStateOf(false) }

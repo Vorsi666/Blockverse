@@ -35,6 +35,7 @@ class AppState(ctx: Context) {
 
     val owned = mutableStateListOf<String>().apply { addAll(load("owned")) }
     val history = mutableStateListOf<String>().apply { addAll(load("history")) }
+    val equipped = mutableStateListOf<String>().apply { addAll(load("equipped")) }
 
     fun save() {
         sp.edit()
@@ -50,6 +51,7 @@ class AppState(ctx: Context) {
             .putInt("streak", streak)
             .putString("owned", owned.joinToString("\n"))
             .putString("history", history.joinToString("\n"))
+            .putString("equipped", equipped.joinToString("\n"))
             .apply()
     }
 
@@ -87,9 +89,22 @@ class AppState(ctx: Context) {
 
     fun sell(entry: String, name: String, refund: Int) {
         if (!owned.remove(entry)) return
+        equipped.remove(entry)
         robux = (robux.toLong() + refund).coerceAtMost(MAX_ROBUX.toLong()).toInt()
         log("+R$ ${"%,d".format(refund)} · Jual $name")
         save()
+    }
+
+    // true kalau berhasil (pakai atau lepas), false kalau sudah penuh (maks 8)
+    fun toggleEquip(entry: String): Boolean {
+        if (equipped.remove(entry)) {
+            save()
+            return true
+        }
+        if (equipped.size >= 8) return false
+        equipped.add(entry)
+        save()
+        return true
     }
 
     fun claimRemainingMs(): Long {
@@ -115,6 +130,7 @@ class AppState(ctx: Context) {
     fun resetAll() {
         robux = 1000
         owned.clear()
+        equipped.clear()
         history.clear()
         premium = false
         verified = false

@@ -43,6 +43,7 @@ object Api {
         c.connectTimeout = 15000
         c.readTimeout = 15000
         c.setRequestProperty("Accept", "application/json")
+        c.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 13) Blockverse/1.0")
         if (body != null) {
             c.requestMethod = "POST"
             c.doOutput = true
